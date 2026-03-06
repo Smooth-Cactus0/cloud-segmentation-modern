@@ -75,7 +75,7 @@ class CloudDataset(Dataset):
         self.image_size = image_size
         self.transforms = transforms
 
-        self.image_ids = df["Image_Label"].apply(lambda x: x.split("_")[0]).unique()
+        self.image_ids = df["Image_Label"].apply(lambda x: x.rsplit("_", 1)[0]).unique()
 
         self.labels = {}
         for _, row in df.iterrows():

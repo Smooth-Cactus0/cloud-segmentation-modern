@@ -1,0 +1,28 @@
+model:
+  type: segformer
+  segformer_name: nvidia/segformer-b3-finetuned-ade-512-512
+  num_classes: 4
+  pretrained: true
+
+data:
+  image_size: [384, 576]
+  batch_size: 8
+  num_workers: 4
+  data_dir: understanding_cloud_organization
+  folds_csv: data/folds.csv
+
+training:
+  epochs: 40
+  lr: 1.0e-4
+  decoder_lr_factor: 10.0
+  weight_decay: 1.0e-2
+  class_weights: null
+  seg_weight: 1.0
+  cls_weight: 0.5
+  precision: 16-mixed
+  accumulate_grad_batches: 1
+  patience: 7
+
+augmentation:
+  warmup_until: 10
+  moderate_until: 25
