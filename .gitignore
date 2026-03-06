@@ -1,0 +1,36 @@
+# Data (too large for git)
+understanding_cloud_organization/
+*.jpg
+*.png
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.eggs/
+*.egg-info/
+dist/
+build/
+
+# Training artifacts
+*.ckpt
+*.pth
+wandb/
+lightning_logs/
+catboost_info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Keep these
+!docs/figures/*.png
+!docs/figures/*.jpg
